@@ -7,12 +7,10 @@ function enrichKlinesWithRsi(rawCandles) {
   const rsiCalculator = new RSI(RSI_PERIOD);
   const rsiValues = rsiCalculator.updates(closes);
 
-  return rawCandles
-    .map((candle, index) => ({
-      ...candle,
-      rsi: rsiValues[index] ?? null,
-    }))
-    .filter((candle) => candle.rsi !== null);
+  return rawCandles.map((candle, index) => ({
+    ...candle,
+    rsi: rsiValues[index] ?? null,
+  }));
 }
 
 export default enrichKlinesWithRsi;

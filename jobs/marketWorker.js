@@ -1,6 +1,9 @@
 import { TooManyRequestsError } from "@binance/spot";
 import getLatestListing from "../utils/getLatestListing.js";
 import getKlinesBinance from "../utils/getKlinesBinance.js";
+import enrichKlinesWithRsi from "../utils/enrichKlinesWithRsi.js";
+import hasBullishDivergence from "../utils/hasBullishDivergence.js";
+import hasBearishDivergence from "../utils/hasBearishDivergence.js";
 
 const INTERVAL = "1h";
 const LIMIT = 30;
@@ -20,9 +23,6 @@ async function marketWorker() {
     const symbol = token.symbol;
     const cryptoSymbol = `${symbol}USDT`;
 
-    // Pacing delay before every request
-    await sleep(DELAY_MS);
-
     try {
       const klines = await getKlinesBinance({
         symbol: cryptoSymbol,
@@ -32,7 +32,7 @@ async function marketWorker() {
 
       cryptoKlines.push({
         symbol: cryptoSymbol,
-        klines: klines,
+        klines: enrichKlinesWithRsi(klines),
       });
     } catch (error) {
       if (error instanceof TooManyRequestsError) {
@@ -42,15 +42,25 @@ async function marketWorker() {
         await sleep(DELAY_MS_RATE_LIMIT);
       } else if (error.code === -1121) {
         console.warn(`Skipping invalid trading pair: ${cryptoSymbol}`);
-        await sleep(DELAY_MS);
       } else {
         console.error(`General error on ${cryptoSymbol}:`, error);
         await sleep(DELAY_MS_GENERAL_ERROR);
       }
     }
+
+    await sleep(DELAY_MS);
   }
 
-  console.log(cryptoKlines);
+  //console.log(cryptoKlines);
+  for (const cryptoKline of cryptoKlines) {
+    //console.log(cryptoKline.klines);
+    console.log(
+      `${cryptoKline.symbol} has bullish divegrence ${hasBullishDivergence(cryptoKline.klines)}`,
+    );
+    console.log(
+      `${cryptoKline.symbol} has bearish divegrence ${hasBearishDivergence(cryptoKline.klines)}`,
+    );
+  }
 }
 
 export default marketWorker;

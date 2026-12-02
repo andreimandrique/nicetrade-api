@@ -29,7 +29,7 @@ const runOnce = async () => {
     console.log(error);
   });
 };
-runOnce();
+//runOnce();
 
 app.use(express.json());
 
