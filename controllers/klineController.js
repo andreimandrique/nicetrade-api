@@ -5,9 +5,15 @@ const klineGet = (req, res) => {
 };
 
 const klinePost = async (req, res) => {
-  const { symbol, interval, startDate, limit } = req.body;
+  const { symbol, interval, limit, startTime, endTime } = req.body;
 
-  const klines = await getKlinesBinance({ symbol, interval, startDate, limit });
+  const klines = await getKlinesBinance({
+    symbol,
+    interval,
+    limit,
+    startTime,
+    endTime,
+  });
 
   res.status(200).json(klines);
 };

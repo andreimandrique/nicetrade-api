@@ -13,7 +13,6 @@
   "type": "module",
   "dependencies": {
     "@binance/spot": "^34.0.5",
-    "@coinmarketcap/sdk": "^5.0.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "cron": "^4.4.0",
