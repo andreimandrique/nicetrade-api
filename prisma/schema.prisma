@@ -27,3 +27,9 @@ model Post {
   author    User    @relation(fields: [authorId], references: [id]) 
   authorId  Int
 } 
+
+model Crypto {
+  id        Int     @id @default(autoincrement())
+  name      String  @unique
+  symbol    String
+}

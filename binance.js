@@ -4,7 +4,6 @@ import {
   TooManyRequestsError,
   BadRequestError,
 } from "@binance/spot";
-import { roundToNearestHours } from "date-fns";
 
 const binanceClient = new Spot({
   configurationRestAPI: {
