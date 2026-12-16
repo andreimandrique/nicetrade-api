@@ -3,7 +3,7 @@ import {
   SPOT_REST_API_PROD_URL,
   TooManyRequestsError,
   BadRequestError,
-} from "@binance/spot";
+} from '@binance/spot';
 
 const binanceClient = new Spot({
   configurationRestAPI: {
@@ -12,11 +12,11 @@ const binanceClient = new Spot({
 });
 
 const DELAY_MS = 300;
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+import addDelay from './utils/addDelay.js';
 
 const main = async () => {
-  const symbols = ["BTCUSDT", "ETHHUSDT"];
-  const interval = "1h";
+  const symbols = ['BTCUSDT', 'ETHUSDT'];
+  const interval = '1h';
   const limit = 30;
 
   for (const symbol of symbols) {
@@ -52,7 +52,7 @@ const main = async () => {
 
     //console.log(klines);
 
-    await sleep(DELAY_MS);
+    await addDelay(DELAY_MS);
   }
 };
 

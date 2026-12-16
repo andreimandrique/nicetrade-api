@@ -1,5 +1,5 @@
-import splitArrayOfObjectToHalf from "../utils/splitArrayOfObjectToHalf.js";
-import findTheLowestCloseIndex from "../utils/findTheLowestCloseIndex.js";
+import splitArrayOfObjectToHalf from '../cryptoUtils/splitArrayOfObjectToHalf.js';
+import findTheLowestCloseIndex from '../cryptoUtils/findTheLowestCloseIndex.js';
 
 //const candlesWithRsi = enrichKlinesWithRsi(candles);
 

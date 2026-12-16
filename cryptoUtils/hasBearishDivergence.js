@@ -1,5 +1,5 @@
-import splitArrayOfObjectToHalf from "../utils/splitArrayOfObjectToHalf.js";
-import findTheHighestCloseIndex from "../utils/findTheHighestCloseIndex.js";
+import splitArrayOfObjectToHalf from '../cryptoUtils/splitArrayOfObjectToHalf.js';
+import findTheHighestCloseIndex from '../cryptoUtils/findTheHighestCloseIndex.js';
 
 function hasBearishDivergence(candles) {
   const { firstHalf, secondHalf } = splitArrayOfObjectToHalf(candles);
