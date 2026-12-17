@@ -10,6 +10,8 @@ import {
 import enrichKlinesWithRsi from '../cryptoUtils/enrichKlinesWithRsi.js';
 import hasBullishDivergence from '../cryptoUtils/hasBullishDivergence.js';
 import hasBearishDivergence from '../cryptoUtils/hasBearishDivergence.js';
+import hasRecentOverboughtRsi from '../cryptoUtils/hasRecentOverboughtRsi.js';
+import hasRecentOversoldRsi from '../cryptoUtils/hasRecentOversoldRsi.js';
 
 const binanceClient = new Spot({
   configurationRestAPI: {
@@ -74,6 +76,8 @@ async function marketJob() {
     console.log(klinesWithRsi);
 
     console.log(hasBullishDivergence(klinesWithRsi));
+    console.log(hasRecentOverboughtRsi(klinesWithRsi));
+    console.log(hasRecentOversoldRsi(klinesWithRsi));
     //console.log(hasBearishDivergence(klinesWithRsi));
     //console.log(hasBearishDivergence(klinesWithRsi));
 
