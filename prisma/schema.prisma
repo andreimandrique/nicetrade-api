@@ -29,7 +29,23 @@ model Post {
 } 
 
 model Crypto {
-  id        Int     @id @default(autoincrement())
-  name      String  @unique
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
   symbol    String
+  signals   Signal[]
+}
+
+model Signal {
+  id                    Int      @id @default(autoincrement())
+  cryptoId              Int      @map("crypto_id")
+  interval              String
+  hasBullishDivergence  Boolean  @default(false)
+  hasBearishDivergence  Boolean  @default(false)
+  hasOverboughtRsi      Boolean  @default(false)
+  hasOversoldRsi        Boolean  @default(false)
+  scannedAt             DateTime @default(now())
+  crypto                Crypto   @relation(fields: [cryptoId], references: [id], onDelete: Cascade)
+
+  @@unique([cryptoId, interval])
+  @@index([scannedAt])
 }

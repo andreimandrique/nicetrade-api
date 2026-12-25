@@ -24,16 +24,19 @@ async function marketJob() {
   const limit = 30;
   const DELAY_MS = 300;
 
-  let allCrypto = [{ name: 'Sui', symbol: 'SUIUSDT' }];
+  let allCrypto;
 
-  // try {
-  //   allCrypto = await prisma.crypto.findMany({
-  //     take: 1,
-  //   });
-  // } catch (error) {
-  //   console.warn(error);
-  //   return;
-  // }
+  try {
+    allCrypto = await prisma.crypto.findMany();
+  } catch (error) {
+    console.warn(error);
+    return;
+  }
+
+  if (allCrypto.length === 0) {
+    console.log('No crypto found to scan.');
+    return;
+  }
 
   for (const crypto of allCrypto) {
     let response;
@@ -73,13 +76,43 @@ async function marketJob() {
       (kline) => kline.rsi !== null,
     );
 
-    console.log(klinesWithRsi);
+    const signal = {
+      hasBullishDivergence: hasBullishDivergence(klinesWithRsi),
+      hasBearishDivergence: hasBearishDivergence(klinesWithRsi),
+      hasOverboughtRsi: hasRecentOverboughtRsi(klinesWithRsi),
+      hasOversoldRsi: hasRecentOversoldRsi(klinesWithRsi),
+    };
 
-    console.log(hasBullishDivergence(klinesWithRsi));
-    console.log(hasRecentOverboughtRsi(klinesWithRsi));
-    console.log(hasRecentOversoldRsi(klinesWithRsi));
-    //console.log(hasBearishDivergence(klinesWithRsi));
-    //console.log(hasBearishDivergence(klinesWithRsi));
+    // console.log(klinesWithRsi);
+    // console.log(signal.hasBearishDivergence);
+    // console.log(signal.hasBullishDivergence);
+    // console.log(signal.hasOverboughtRsi);
+    // console.log(signal.hasOversoldRsi);
+
+    const scannedAt = new Date();
+
+    try {
+      await prisma.signal.upsert({
+        where: {
+          cryptoId_interval: {
+            cryptoId: crypto.id,
+            interval,
+          },
+        },
+        update: {
+          ...signal,
+          scannedAt,
+        },
+        create: {
+          cryptoId: crypto.id,
+          interval,
+          ...signal,
+          scannedAt,
+        },
+      });
+    } catch (error) {
+      console.warn(`Failed to save signal for ${cryptoSymbol}:`, error);
+    }
 
     await addDelay(DELAY_MS);
   }
